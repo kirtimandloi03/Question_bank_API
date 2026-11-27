@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Qdrant Local Data
+qdrant_data/
+collection/
+
+# Logs
+*.log
