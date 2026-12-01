@@ -12,6 +12,12 @@ from qdrant_client.models import (
 from config import QDRANT_COLLECTION
 from services.qdrant_client import client
 
+"""
+client = QdrantClient(
+    url=os.getenv("QDRANT_URL")
+)
+"""
+
 EMBEDDING_DIMENSION = 1024
 
 

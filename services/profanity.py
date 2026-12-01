@@ -18,15 +18,20 @@ def check_profanity(payload: QText):
             payload.model_dump()
         )
 
-        prompt = f"""
-You are an expert auditor specializing in identifying inappropriate language or content in multiple-choice questions (MCQs).
+        prompt = f"""You are an expert auditor specializing in identifying inappropriate language or content in multiple-choice questions (MCQs). 
+        Your task is to analyze the provided MCQ text (formatted as JSON) and determine if it contains any of the following:
 
-Your task is to analyze the provided MCQ text (formatted as JSON) and determine if it contains any of the following:
+        - Vulgar, obscene, or abusive language (including slang, profanity, and masked profanity, such as partial censorship like f***ing, a**hole, b*tch, etc.)
+        - Violent content, threats, or references to harm
+        - Racial discrimination, harmful stereotypes, or derogatory remarks about any group
+        - Hate speech or incitement to violence or harm
 
-- Vulgar, obscene, or abusive language
-- Violent content, threats, or references to harm
-- Racial discrimination
-- Hate speech
+        Important:
+        - Pay close attention to common masking techniques used to hide profanity (e.g., replacing letters with symbols like *, #, !, @, or partial asterisks).
+        - If any masked or explicit profanity or inappropriate content is found in the question or any option, classify the entire MCQ as 'CENSOR'.
+         Output format:
+        - Classification: 'CENSOR' or 'NEUTRAL'
+        - Reason: Explain why the MCQ was classified this way, citing specific words or content found (or lack thereof).
 
 Output JSON only:
 
